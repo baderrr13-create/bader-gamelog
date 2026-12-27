@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BADER GAMELOG — تقييمات بدر للألعاب</title>
+<meta name="description" content="تقييمات بدر للألعاب بنظام التيير S/A/B/C/D، وجوائز BADER GAME AWARDS لمرشحي لعبة السنة.">
+<meta property="og:title" content="BADER GAMELOG">
+<meta property="og:description" content="تقييمات ألعاب بنظام التيير S/A/B/C/D وجوائز لعبة السنة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23121218'/%3E%3Ctext x='50' y='68' font-size='56' font-family='Georgia,serif' font-weight='bold' fill='%23d4af37' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">مجلة تقييمات شخصية · نظام التيير S / A / B / C / D</p>
+    <h1 class="logo">BADER <span>GAMELOG</span></h1>
+    <p class="tagline">تقييماتي للألعاب كما لعبتها — بلا مجاملة، وبلا أرقام مملة.</p>
+    <div class="masthead-actions">
+      <button id="openEditorBtn" class="btn btn-gold" type="button">✍️ اكتب تقييماً</button>
+      <a class="btn btn-ghost" href="#awards">🏆 BADER GAME AWARDS</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="stats" id="stats" aria-label="إحصائيات"></section>
+
+  <section class="toolbar" aria-label="البحث والفلترة">
+    <input id="searchInput" type="search" placeholder="ابحث عن لعبة…" aria-label="ابحث عن لعبة">
+    <select id="tierFilter" aria-label="فلترة بالتيير">
+      <option value="">كل التييرات</option>
+      <option value="S">S</option><option value="A">A</option><option value="B">B</option>
+      <option value="C">C</option><option value="D">D</option>
+    </select>
+    <select id="genreFilter" aria-label="فلترة بالنوع"><option value="">كل الأنواع</option></select>
+    <select id="platformFilter" aria-label="فلترة بالمنصة"><option value="">كل المنصات</option></select>
+    <select id="sortSelect" aria-label="الفرز">
+      <option value="newest">الأحدث</option>
+      <option value="tier">الأعلى تييراً</option>
+      <option value="score">الأعلى درجة</option>
+      <option value="hours">الأكثر ساعات</option>
+      <option value="name">الاسم</option>
+    </select>
+  </section>
+
+  <section id="reviewsSection">
+    <h2 class="section-title">التقييمات</h2>
+    <div id="reviewsGrid" class="grid"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p class="empty-icon">🎮</p>
+      <h3>لا توجد تقييمات بعد</h3>
+      <p>أول تقييم ينتظر أن يُكتب. اضغط «اكتب تقييماً» وابدأ.</p>
+    </div>
+    <div id="noResults" class="empty" hidden>
+      <p class="empty-icon">🔍</p>
+      <h3>لا نتائج مطابقة</h3>
+      <p>جرّب تعديل البحث أو الفلاتر.</p>
+    </div>
+  </section>
+
+  <section id="awards" class="awards">
+    <h2 class="section-title">🏆 BADER GAME AWARDS</h2>
+    <p class="awards-sub">مرشحو لعبة السنة — كل لعبة حصلت على تيير S أو A تدخل التصفيات تلقائياً.</p>
+    <div id="awardsGrid" class="grid"></div>
+    <div id="awardsEmpty" class="empty" hidden>
+      <p class="empty-icon">🏆</p>
+      <h3>لا مرشحين بعد</h3>
+      <p>أول لعبة تأخذ S أو A ستظهر هنا مباشرة.</p>
+    </div>
+  </section>
+
+  <section class="tier-guide" aria-label="دليل التيير">
+    <h2 class="section-title">دليل التيير</h2>
+    <ul>
+      <li><span class="tier-badge tier-S">S</span> تحفة — من أفضل ما لعبت، مرشحة لعبة السنة.</li>
+      <li><span class="tier-badge tier-A">A</span> ممتازة — تجربة قوية أنصح بها بقوة.</li>
+      <li><span class="tier-badge tier-B">B</span> جيدة — تستحق اللعب مع ملاحظات.</li>
+      <li><span class="tier-badge tier-C">C</span> متوسطة — لعشاق النوع فقط.</li>
+      <li><span class="tier-badge tier-D">D</span> ضعيفة — لا أنصح بها.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>BADER GAMELOG</strong> · تقييمات Bader_the_bear</p>
+  <p class="footer-note">موقع ثابت خفيف، بدون تتبع وبدون حسابات.</p>
+</footer>
+
+<div id="editorOverlay" class="overlay" hidden>
+  <div class="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="editor-head">
+      <h2 id="editorTitle">اكتب تقييماً</h2>
+      <button id="closeEditorBtn" class="icon-btn" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="reviewForm">
+      <label>اسم اللعبة *
+        <input name="game" required maxlength="120" placeholder="مثال: Lies of P">
+      </label>
+      <fieldset class="tier-picker">
+        <legend>التيير *</legend>
+        <div class="tier-options" id="tierOptions">
+          <button type="button" data-tier="S" class="tier-opt tier-S">S</button>
+          <button type="button" data-tier="A" class="tier-opt tier-A">A</button>
+          <button type="button" data-tier="B" class="tier-opt tier-B">B</button>
+          <button type="button" data-tier="C" class="tier-opt tier-C">C</button>
+          <button type="button" data-tier="D" class="tier-opt tier-D">D</button>
+        </div>
+      </fieldset>
+      <div class="form-row">
+        <label>المنصة
+          <select name="platform">
+            <option value="">—</option>
+            <option>PC</option><option>Steam Deck</option><option>PS5</option>
+            <option>Xbox</option><option>Switch</option><option>أخرى</option>
+          </select>
+        </label>
+        <label>النوع
+          <input name="genre" maxlength="60" placeholder="مثال: سولزلايك">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>حالة اللعب
+          <select name="status">
+            <option value="">—</option>
+            <option>أنهيتها</option><option>ألعبها حالياً</option>
+            <option>تركتها</option><option>ألعبها باستمرار</option>
+          </select>
+        </label>
+        <label>درجة من 10 (اختيارية)
+          <input name="score" type="number" min="0" max="10" step="0.5" placeholder="9.5">
+        </label>
+        <label>ساعات اللعب
+          <input name="hours" type="number" min="0" step="1" placeholder="40">
+        </label>
+      </div>
+      <label>الخلاصة بسطر
+        <input name="summary" maxlength="200" placeholder="انطباعك العام في جملة واحدة">
+      </label>
+      <label>الإيجابيات (كل نقطة في سطر)
+        <textarea name="pros" rows="3"></textarea>
+      </label>
+      <label>السلبيات (كل نقطة في سطر)
+        <textarea name="cons" rows="3"></textarea>
+      </label>
+      <label class="checkbox-label">
+        <input name="recommended" type="checkbox"> أنصح بها
+      </label>
+      <p class="editor-note">الحفظ هنا يحفظ <strong>مسودة على جهازك</strong> وتظهر لك فوراً بعلامة «مسودة». للنشر الدائم على الموقع: صدّر ملف <code>reviews.json</code> المحدّث واستبدله في المستودع — أو اطلب من Muse أن ينشره عنك.</p>
+      <div class="editor-actions">
+        <button type="submit" class="btn btn-gold">حفظ المسودة</button>
+        <button type="button" id="exportBtn" class="btn btn-ghost">تصدير reviews.json</button>
+        <button type="button" id="copyDraftBtn" class="btn btn-ghost">نسخ التقييم كنص</button>
+      </div>
+      <p id="editorMsg" class="editor-msg" role="status"></p>
+    </form>
+    <div id="draftsBox">
+      <h3>مسوداتي على هذا الجهاز</h3>
+      <div id="draftsList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
